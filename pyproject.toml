@@ -7,7 +7,7 @@ name = "gemma4-viet-tutor"
 version = "0.1.0"
 description = "Voiced Vietnamese-to-English language tutor powered by Ollama, Gemma 4, and bilingual neural TTS"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.9"
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.30.0",

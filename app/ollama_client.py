@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import AsyncIterator
-from typing import Any
+from typing import Any, Optional
 
 import httpx
 
@@ -28,7 +28,7 @@ class OllamaClient:
         self,
         base_url: str,
         default_model: str = "gemma4:e4b",
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: Optional[httpx.AsyncBaseTransport] = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.default_model = default_model

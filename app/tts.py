@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import base64
 from collections import OrderedDict
-from typing import Any
+from typing import Any, Optional
 
 from app.parser import SpeechSegment, split_bilingual_segments
 
@@ -38,7 +38,7 @@ class TTSService:
         self._timeout_seconds = timeout_seconds
         self._cache: OrderedDict[tuple[str, str, str], bytes] = OrderedDict()
 
-    def _get_cached(self, key: tuple[str, str, str]) -> bytes | None:
+    def _get_cached(self, key: tuple[str, str, str]) -> Optional[bytes]:
         if key not in self._cache:
             return None
         self._cache.move_to_end(key)
@@ -71,7 +71,7 @@ class TTSService:
 
         rate = speed_to_edge_rate(speed)
         candidates = [voice, *FALLBACK_VOICES.get(voice, [])]
-        last_error: Exception | None = None
+        last_error: Optional[Exception] = None
 
         for candidate_voice in candidates:
             cache_key = (candidate_voice, rate, cleaned)

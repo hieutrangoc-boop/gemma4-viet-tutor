@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from typing import Optional
 
 from fastapi.testclient import TestClient
 
@@ -72,7 +73,7 @@ def _parse_sse(raw: str) -> list[tuple[str, dict]]:
     return events
 
 
-def _make_client(tmp_path: Path, tts: TTSService | None = None, connected: bool = True) -> TestClient:
+def _make_client(tmp_path: Path, tts: Optional[TTSService] = None, connected: bool = True) -> TestClient:
     settings = Settings(
         ollama_base_url="http://localhost:11434",
         default_model="gemma4:e4b",

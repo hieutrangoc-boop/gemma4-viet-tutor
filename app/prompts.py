@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Optional
+
 DIALECT_GUIDANCE = {
     "northern": (
         "Focus on Northern (Hanoi) pronunciation cues: explain tones crisply "
@@ -50,7 +52,7 @@ Critical voice rules:
 def build_system_prompt(
     dialect: str = "both",
     mode: str = "explain",
-    vocab_words: list[str] | None = None,
+    vocab_words: Optional[list[str]] = None,
 ) -> str:
     """Build the system prompt tailored to dialect focus and tutoring mode."""
     normalized_dialect = dialect if dialect in DIALECT_GUIDANCE else "both"

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, Optional
 
 CARD_MARKER = "---CARD---"
 
@@ -148,7 +148,7 @@ def _strip_code_fences(text: str) -> str:
     return s.strip()
 
 
-def parse_word_card(raw_card_text: str) -> dict | None:
+def parse_word_card(raw_card_text: str) -> Optional[dict]:
     """Parse and normalize a structured Word Card JSON block safely without raising."""
     if not raw_card_text:
         return None
@@ -209,7 +209,7 @@ class StreamSplitter:
     avoids splitting sentences inside an open `[[vi:...` tag.
     """
 
-    def __init__(self, marker: str = CARD_MARKER, lookahead: int | None = None) -> None:
+    def __init__(self, marker: str = CARD_MARKER, lookahead: Optional[int] = None) -> None:
         self.marker = marker
         self.lookahead = max(lookahead or (len(marker) + 4), len(marker))
         self._pending = ""
@@ -301,7 +301,7 @@ class StreamSplitter:
         sentences = self._emit_spoken(safe_text)
         return StreamSplitResult(token=safe_text, sentences=sentences)
 
-    def finalize(self) -> tuple[StreamSplitResult, dict | None]:
+    def finalize(self) -> tuple[StreamSplitResult, Optional[dict]]:
         """Flush remaining buffers at end of stream and return parsed Word Card if any."""
         if self._in_card:
             card = parse_word_card(self._card_buf)

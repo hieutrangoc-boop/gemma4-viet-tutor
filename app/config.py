@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -64,7 +65,7 @@ class Settings:
     data_dir: Path
 
     @classmethod
-    def from_env(cls, env_file: Path | None = None) -> "Settings":
+    def from_env(cls, env_file: Optional[Path] = None) -> "Settings":
         file_vals = _read_dotenv(env_file or (PROJECT_ROOT / ".env"))
 
         def get(key: str, default: str) -> str:

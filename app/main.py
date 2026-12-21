@@ -6,7 +6,7 @@ import json
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Optional
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
@@ -31,7 +31,7 @@ class ChatHistoryItem(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
     history: list[ChatHistoryItem] = Field(default_factory=list)
-    model: str | None = None
+    model: Optional[str] = None
     dialect: Literal["northern", "southern", "both"] = "both"
     mode: Literal["explain", "compare", "conversation", "quiz"] = "explain"
     think: bool = False
@@ -40,14 +40,14 @@ class ChatRequest(BaseModel):
 class SingleTTSRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=1200)
     lang: Literal["en", "vi"] = "vi"
-    voice: str | None = None
+    voice: Optional[str] = None
     speed: float = Field(default=1.0, ge=0.5, le=1.5)
 
 
 class BilingualTTSRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=2400)
-    en_voice: str | None = None
-    vi_voice: str | None = None
+    en_voice: Optional[str] = None
+    vi_voice: Optional[str] = None
     speed: float = Field(default=1.0, ge=0.5, le=1.5)
 
 
@@ -73,10 +73,10 @@ def _sse_event(event: str, data: dict[str, Any]) -> str:
 
 
 def create_app(
-    settings: Settings | None = None,
-    ollama_client: OllamaClient | None = None,
-    tts_service: TTSService | None = None,
-    vocab_store: VocabStore | None = None,
+    settings: Optional[Settings] = None,
+    ollama_client: Optional[OllamaClient] = None,
+    tts_service: Optional[TTSService] = None,
+    vocab_store: Optional[VocabStore] = None,
 ) -> FastAPI:
     cfg = settings or Settings.from_env()
 
